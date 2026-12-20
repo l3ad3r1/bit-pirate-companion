@@ -6,3 +6,7 @@ local.properties
 
 # Bundled Workbench firmware is required by the Android firmware manager.
 !app/src/main/assets/workbench-s3-4mb/*.bin
+
+**/.cxx/
+.kotlin/
+.externalNativeBuild/
