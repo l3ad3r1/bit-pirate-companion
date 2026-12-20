@@ -24,7 +24,7 @@ Connect via USB to change credentials. Settings can save a startup hotspot on th
 
 ## USB firmware manager
 
-Disconnect the terminal, enter ROM download mode by holding BOOT while resetting, and open Workbench Ã¢â€ â€™ Firmware Ã¢â€ â€™ Open USB firmware manager. Select the board and save a full flash backup. The app reopens the file and binds the verified backup to this board and app installation. Keep this file private. Restores require a matching backup record, so retain a separate copy for computer recovery after reinstalling the app.
+Disconnect the terminal, enter ROM download mode by holding BOOT while resetting, and open Workbench → Firmware → Open USB firmware manager. Select the board and save a full flash backup. The app reopens the file and binds the verified backup to this board and app installation. Keep this file private. Restores require a matching backup record, so retain a separate copy for computer recovery after reinstalling the app.
 
 Select a trusted build manifest and the corresponding bootloader, partition and application files. The manager checks their hashes, roles, revision and installed layout before requesting confirmation. Normal updates write only the application and verify it by readback. Secure boot and encrypted devices are unsupported. Keep USB connected until completion. After an interruption reconnect in ROM mode and check the board before retrying.
 

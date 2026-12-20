@@ -68,7 +68,7 @@ internal fun checkImage(
 
 internal fun inspectEspImage(bytes: ByteArray): ImageCheck = try {
     val size = checkImage(bytes, ImageRole.APPLICATION, null)
-    ImageCheck("ESP32-S3 Â· 4 MB Â· application checksum verified Â· $size bytes", true)
+    ImageCheck("ESP32-S3 · 4 MB · application checksum verified · $size bytes", true)
 } catch (e: IllegalArgumentException) { ImageCheck(e.message ?: "Invalid application", false) }
 
 internal fun checkTable(bytes: ByteArray, appBytes: Int) {

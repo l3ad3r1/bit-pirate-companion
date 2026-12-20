@@ -175,7 +175,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         return FlashBoard(f.readMac(), f.chipRevision())
     }
 
-    private fun open(device: UsbDevice) = runTask("Connectingâ€¦") {
+    private fun open(device: UsbDevice) = runTask("Connecting…") {
         clearConnection()
         deviceId = device.deviceId
         board = withContext(worker) {
@@ -188,7 +188,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
                 identify(f).also { flasher = f }
             } catch (e: Exception) { f.close(); throw e }
         }
-        message = "Connected Â· ESP32-S3 Â· 4 MB"
+        message = "Connected · ESP32-S3 · 4 MB"
     }
 
     private fun updateProgress(label: String, done: Int, total: Int) {
@@ -219,7 +219,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
             message = "Backup cancelled. Read again before writing."
             return
         }
-        runTask("Verifying saved backupâ€¦") {
+        runTask("Verifying saved backup…") {
             saved = withContext(Dispatchers.IO) {
                 val record = BackupRecord.from(current, data)
                 context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(data) } ?: error("Cannot save backup")
@@ -241,7 +241,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         return BuildHashes(files.getString("bootloader.bin"), files.getString("partitions.bin"), files.getString("firmware.bin"))
     }
 
-    fun reference() = runTask("Checking reference manifestâ€¦") {
+    fun reference() = runTask("Checking reference manifest…") {
         review = null
         artifacts.clear()
         manifest = null
@@ -268,7 +268,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         pendingFile = null
         val current = board ?: return
         if (uri == null) return
-        runTask("Checking ${file.label}â€¦") {
+        runTask("Checking ${file.label}…") {
             val bytes = withContext(Dispatchers.IO) { readLimited(context, uri, file.maxBytes) }
             when (file) {
                 FlashFile.MANIFEST -> manifest = parseManifest(bytes)
@@ -304,7 +304,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         return app
     }
 
-    fun reviewUpdate() = runTask("Checking installed layout and bootloaderâ€¦") {
+    fun reviewUpdate() = runTask("Checking installed layout and bootloader…") {
         val current = requireNotNull(board)
         val verified = requireNotNull(saved)
         val hash = withContext(worker) { sha256Hex(validatedApplication(current)) }

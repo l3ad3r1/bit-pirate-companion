@@ -270,13 +270,13 @@ fun CommunityPanel(filter: String? = null, chip: String = "All chips", favorites
             (chip == "All chips" || it.chip == chip) && (!favoritesOnly || it.imageHash in favorites) }.forEach { item ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("${item.name} Ãƒâ€šÃ‚Â· ${item.version}", style = MaterialTheme.typography.titleMedium)
-                    Text("${item.board} Ãƒâ€šÃ‚Â· ${item.chip} Ãƒâ€šÃ‚Â· ${item.layout.getInt("flash_bytes") / 1048576} MB")
+                    Text("${item.name} · ${item.version}", style = MaterialTheme.typography.titleMedium)
+                    Text("${item.board} · ${item.chip} · ${item.layout.getInt("flash_bytes") / 1048576} MB")
                     if (toggle != null) TextButton(onClick = { toggle(item.imageHash) }) {
-                        Text(if (item.imageHash in favorites) "â˜… Favorited" else "â˜† Favorite")
+                        Text(if (item.imageHash in favorites) "★ Favorited" else "☆ Favorite")
                     }
                     Text(item.description)
-                    Text("By ${item.creator} Ãƒâ€šÃ‚Â· ${item.license}")
+                    Text("By ${item.creator} · ${item.license}")
                     item.hardwareTestUrl?.let { url ->
                         TextButton(onClick = { runCatching { uri.openUri(url) } }) { Text("Hardware test documented") }
                     }
