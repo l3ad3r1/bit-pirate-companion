@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
     private var baud by mutableIntStateOf(115200)
     private val terminal = TerminalText()
     private val usbDecoder = Utf8Chunks()
-    private val http = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS)
+    private val http = OkHttpClient.Builder().followRedirects(false).followSslRedirects(false).connectTimeout(8, TimeUnit.SECONDS)
         .pingInterval(20, TimeUnit.SECONDS).build()
     private var socket: WebSocket? = null
     private var wifi by mutableStateOf(true)
@@ -294,6 +294,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun send(text: String) {
+        if ((socket != null || wifi) && !safeWifiCommand(text)) {
+            status = "Wi-Fi is read-only. Use USB for setup or other commands."
+            return
+        }
         if (ble) { bleClient.send(text); return }
         val ws = socket
         if (ws != null) {
@@ -338,6 +342,7 @@ class MainActivity : ComponentActivity() {
         var remainingSteps by remember { mutableStateOf<List<String>>(emptyList()) }
         fun sendCommand() {
             if (!connected) return
+            if (wifi && !safeWifiCommand(command + "\n")) { status = "Use USB for this command"; return }
             send(command + if (wifi || ble) "\n" else "\r")
             command = remainingSteps.firstOrNull().orEmpty()
             remainingSteps = remainingSteps.drop(1)
@@ -395,7 +400,7 @@ class MainActivity : ComponentActivity() {
                 }
                 if (settingsOpen) {
                     CompanionSettings(
-                        host = host, baud = baud, connected = connected,
+                        host = host, baud = baud, connected = connected, usbSetup = connected && !wifi && !ble && port != null,
                         autoReconnect = autoReconnect,
                         onAutoReconnect = { enabled ->
                             autoReconnect = enabled
@@ -414,7 +419,7 @@ class MainActivity : ComponentActivity() {
                             destination = 1
                         },
                         onCredentials = { ssid, password ->
-                            if (connected && validWifiCredentials(ssid, password)) {
+                            if (connected && port != null && socket == null && !wifi && !ble && validWifiCredentials(ssid, password)) {
                                 hideCredentialOutput = true
                                 output = "[Wi-Fi credential setup output hidden]\n"
                                 terminal.reset()
@@ -423,7 +428,7 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                         onHotspot = { ssid, password ->
-                            if (connected && validWifiCredentials(ssid, password)) {
+                            if (connected && port != null && socket == null && !wifi && !ble && validWifiCredentials(ssid, password)) {
                                 hideCredentialOutput = true
                                 output = "[Hotspot setup output hidden]\n"
                                 terminal.reset()
@@ -432,7 +437,7 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                         onSaveHotspot = { ssid, password ->
-                            if (connected && validWifiCredentials(ssid, password)) {
+                            if (connected && port != null && socket == null && !wifi && !ble && validWifiCredentials(ssid, password)) {
                                 hideCredentialOutput = true
                                 output = "[Startup hotspot setup output hidden]\n"
                                 terminal.reset()
@@ -491,7 +496,7 @@ class MainActivity : ComponentActivity() {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(selected = wifi, onClick = { bleClient.stopScan(); wifi = true; ble = false; status = "Disconnected" },
                             enabled = !connected && !busy, label = { Text("Wi-Fi") })
-                        FilterChip(selected = !wifi, onClick = { bleClient.stopScan(); wifi = false; ble = false; status = "Disconnected" },
+                        FilterChip(selected = !wifi && !ble, onClick = { bleClient.stopScan(); wifi = false; ble = false; status = "Disconnected" },
                             enabled = !connected && !busy, label = { Text("USB") })
                         FilterChip(selected = ble, onClick = { wifi = false; ble = true; status = "Disconnected" },
                             enabled = !connected && !busy, label = { Text("BLE") })
@@ -514,6 +519,7 @@ class MainActivity : ComponentActivity() {
                         }
                         if (busy) TextButton(onClick = { disconnect() }) { Text("Cancel") }
                     } else if (wifi) {
+                        Text("Unencrypted Wi-Fi · status and help only. Use USB for passwords.")
                         OutlinedTextField(value = host, onValueChange = { host = it },
                             modifier = Modifier.fillMaxWidth(), singleLine = true,
                             enabled = !connected && !busy, label = { Text("Bit Pirate IP or hostname") },

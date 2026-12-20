@@ -36,7 +36,7 @@ internal fun validHostname(value: String): Boolean =
 
 @Composable
 internal fun CompanionSettings(
-    host: String, baud: Int, connected: Boolean, autoReconnect: Boolean,
+    host: String, baud: Int, connected: Boolean, usbSetup: Boolean, autoReconnect: Boolean,
     onAutoReconnect: (Boolean) -> Unit,
     onBack: () -> Unit,
     onSaveConnection: (String, Int) -> Unit,
@@ -107,8 +107,8 @@ internal fun CompanionSettings(
 
         HorizontalDivider()
         SectionHeader("Board Wi-Fi", Icons.Default.Lock)
-        Text("To save a router network on the board, enter Wi-Fi mode first. Then return here and confirm the mode.")
-        OutlinedButton(onClick = { onPrepare(listOf("mode wifi")) }, enabled = connected) {
+        Text("Connect over USB to change passwords. Enter Wi-Fi mode on the board, then confirm the mode here.")
+        OutlinedButton(onClick = { onPrepare(listOf("mode wifi")) }, enabled = usbSetup) {
             Text("Prepare Wi-Fi mode in terminal")
         }
         Row {
@@ -125,7 +125,7 @@ internal fun CompanionSettings(
         }
         Text("Use a WPA password of 8–63 bytes without spaces. Wi-Fi CLI traffic is unencrypted. Changing the network may disconnect the session.")
         Button(onClick = { confirm = true },
-            enabled = connected && wifiMode && validWifiCredentials(ssid, password)) {
+            enabled = usbSetup && wifiMode && validWifiCredentials(ssid, password)) {
             Text("Connect board and save network")
         }
         Text("The firmware saves credentials after a successful connection. Setup output is hidden to keep passwords out of the session log.")
@@ -137,16 +137,16 @@ internal fun CompanionSettings(
             singleLine = true, label = { Text("Hotspot password") },
             visualTransformation = PasswordVisualTransformation())
         Button(onClick = { confirmHotspot = true },
-            enabled = connected && wifiMode && validWifiCredentials(apName, apPassword)) {
+            enabled = usbSetup && wifiMode && validWifiCredentials(apName, apPassword)) {
             Text("Start temporary hotspot")
         }
         Text("Startup hotspot", style = MaterialTheme.typography.titleLarge)
         Text("Custom firmware only. Save these credentials for the next startup in WiFi Hotspot mode. The current connection stays unchanged.")
         Button(onClick = { confirmSaveHotspot = true },
-            enabled = connected && wifiMode && validWifiCredentials(apName, apPassword)) {
+            enabled = usbSetup && wifiMode && validWifiCredentials(apName, apPassword)) {
             Text("Save startup hotspot")
         }
-        TextButton(onClick = { onPrepare(listOf("apconfig reset")) }, enabled = connected) {
+        TextButton(onClick = { onPrepare(listOf("apconfig reset")) }, enabled = usbSetup) {
             Text("Prepare reset to firmware defaults")
         }
         TextButton(onClick = {

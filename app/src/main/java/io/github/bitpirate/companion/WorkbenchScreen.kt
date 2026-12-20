@@ -233,7 +233,7 @@ internal fun WorkbenchScreen(output: String, status: String, connected: Boolean,
                 3 -> {
                     Text("Firmware library", style = MaterialTheme.typography.titleLarge)
                     Text("Bit Pirate Workbench 1.9 · ESP32-S3 Super Mini · 4 MB")
-                    Text("Upstream creator geo-tp. Custom build adds persistent hotspot settings, BLE companion and device health.")
+                    Text("Original firmware by geo-tp. Bring a trusted local build and matching manifest for USB updates.")
                     TextButton(onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/geo-tp/ESP32-Bit-Pirate")))
                     }) { Text("Upstream repository ↗") }

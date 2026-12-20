@@ -3,9 +3,9 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:padding="12dp" android:background="#18232D">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Bit Pirate" android:textColor="#65DFC2" android:textSize="18sp" />
+        android:text="@string/widget_name" android:textColor="#65DFC2" android:textSize="18sp" />
     <TextView android:id="@+id/widget_status" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="14sp" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Tap to open" android:textColor="#B0C4CF" android:textSize="12sp" />
+        android:text="@string/widget_open" android:textColor="#B0C4CF" android:textSize="12sp" />
 </LinearLayout>

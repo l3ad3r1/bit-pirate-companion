@@ -19,3 +19,8 @@ internal fun wifiSocketUrl(input: String): String? {
         null
     }
 }
+
+// Never send free-form text, partial commands, or credential setup through the legacy Web CLI.
+internal fun safeWifiCommand(text: String) = text in setOf(
+    "help\n", "companion info\n", "system\n", "\n", "\r"
+)
