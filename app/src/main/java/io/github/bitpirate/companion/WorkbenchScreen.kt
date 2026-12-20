@@ -237,6 +237,9 @@ internal fun WorkbenchScreen(output: String, status: String, connected: Boolean,
                     TextButton(onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/geo-tp/ESP32-Bit-Pirate")))
                     }) { Text("Upstream repository ↗") }
+                    HorizontalDivider()
+                    CommunityPanel()
+                    HorizontalDivider()
                     Text("Firmware inspection", style = MaterialTheme.typography.titleLarge)
                     Text("Check an ESP32-S3 4 MB application image and its matching partition table before flashing.")
                     Button(onClick = { imagePicker.launch(arrayOf("application/octet-stream", "*/*")) }) { Text("Choose app image") }

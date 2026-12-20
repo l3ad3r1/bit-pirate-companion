@@ -56,3 +56,7 @@ python -m esptool --chip esp32s3 --port COM8 write-flash --flash-size 4MB 0x0 ba
 - [Espressif esp-serial-flasher](https://github.com/espressif/esp-serial-flasher), Apache-2.0, included as a pinned submodule.
 - Roboto is distributed under the SIL Open Font License in `app/src/main/assets/licenses/Roboto-OFL.txt`.
 - Other firmware dependencies retain their respective licenses.
+
+## Community firmware
+
+Browse the Community section in the firmware library. Submit a release or follow the build guide at [ESP32 Community Firmware](https://github.com/l3ad3r1/esp32-community-firmware). Entries appear after maintainer review.
