@@ -1,0 +1,14 @@
+{
+  "name": "Bit Pirate Workbench",
+  "upstreamVersion": "1.9",
+  "board": "ESP32-S3 Super Mini",
+  "flashBytes": 4194304,
+  "creator": "geo-tp (upstream); local workbench modifications",
+  "repository": "https://github.com/geo-tp/ESP32-Bit-Pirate",
+  "description": "Bit Pirate v1.9 with persistent hotspot settings, BLE companion terminal and device health reporting.",
+  "files": {
+    "bootloader.bin": "670896258d62395f1986940214cc4a3223d1b05ab90f43666ec6a712639de516",
+    "partitions.bin": "03da08208506e9b248dd7a608cf64e91118494f7d58b0d9a88a1b2d79f0e51ab",
+    "firmware.bin": "dd3fb6c4b3c499cf98f728282cd85ef5cc2252fae5ea5a891b3b70676160f907"
+  }
+}
