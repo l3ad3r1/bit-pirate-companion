@@ -71,10 +71,10 @@ void OneWireEepromShell::cmdRead() {
     }
 
     uint32_t len = userInputManager.readValidatedUint32("Number of bytes to read (dec or 0x hex)", 16);
-    if (addr + len > eepromSize) len = eepromSize - addr;
+    if (len > eepromSize - addr) len = eepromSize - addr;
 
     terminalView.println("");
-    for (uint16_t i = 0; i < len; ++i) {
+    for (uint32_t i = 0; i < len; ++i) {
         uint8_t value = oneWireService.eeprom2431ReadByte(addr + i);
         terminalView.println("  [0x" + argTransformer.toHex(addr + i, 2) + "] = " + argTransformer.toHex(value, 2));
     }
@@ -92,7 +92,7 @@ void OneWireEepromShell::cmdWrite() {
     std::string hexStr = userInputManager.readValidatedHexString("Enter hex bytes (e.g., AA BB CC ...):", 0, true);
     std::vector<uint8_t> data = argTransformer.parseHexList(hexStr);
 
-    if (addr + data.size() > eepromSize) {
+    if (data.size() > eepromSize - addr) {
         terminalView.println("\n ❌ Data exceeds EEPROM size.");
         return;
     }

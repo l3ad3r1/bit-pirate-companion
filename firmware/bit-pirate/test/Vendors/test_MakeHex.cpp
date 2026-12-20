@@ -100,7 +100,7 @@ void test_sirc_variants_repeat_three_frames_with_45ms_period() {
         const unsigned frameSize = 2 + 2 * widths[n];
         TEST_ASSERT_EQUAL_UINT(3 * frameSize, raw.size());
         TEST_ASSERT_EQUAL_INT(40000, hz);
-        for (unsigned frame = 0; frame < 3; ++frame) {
+        for (size_t frame = 0; frame < 3; ++frame) {
             const auto begin = raw.begin() + frame * frameSize;
             TEST_ASSERT_EQUAL_FLOAT(45000, std::accumulate(begin, begin + frameSize, 0.f));
             TEST_ASSERT_EQUAL_FLOAT(2400, *begin);
