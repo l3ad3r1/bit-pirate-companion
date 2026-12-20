@@ -987,7 +987,7 @@ void InfraredToyAdapter::flushLabRawToUsb() {
     // would prevent the stream from ever draining on some CDC backends.
     const int available = hostSerial->availableForWrite();
     if (available < 13) return; // 9-byte frame + 2-byte header + 1 sample.
-    const size_t maxCount = std::min<size_t>(48, (available - 11) / 2);
+    const uint8_t maxCount = static_cast<uint8_t>(std::min<size_t>(48, (available - 11) / 2));
     uint8_t data[2 + 48 * 2] = {};
     if (labOutputDropped) data[0] |= 2;
     if (rxOverflowCount != labSeenOverflow) {

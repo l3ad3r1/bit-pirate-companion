@@ -267,7 +267,13 @@ bool JtagService::scanJtagDevice(
     bool pulsePins,
     void (*onProgress)(size_t, size_t)
 ) {
-    int channelCount = pins.size();
+    // Reject impossible input before computing a four-factor progress total.
+    const size_t channelCount = pins.size();
+    if (channelCount < 4 || channelCount > 256) {
+        outDeviceIDs.clear();
+        outTRST = -1;
+        return false;
+    }
     uint32_t tempDeviceId;
     bool volatile foundPinout = false;
     outDeviceIDs.clear();

@@ -563,7 +563,7 @@ void UtilityController::handleLogicCap(const TerminalCommand& cmd) {
     const uint32_t startedUs = utilityService.nowUs();
     uint8_t nib = 0;
     int bit = 0;
-    for (uint16_t i = 0; i < samples; i++) {
+    for (uint32_t i = 0; i < samples; i++) {
         if (pinService.read(pin)) nib = static_cast<uint8_t>((nib << 1) | 1);
         else                      nib = static_cast<uint8_t>(nib << 1);
         if (++bit == 4) {

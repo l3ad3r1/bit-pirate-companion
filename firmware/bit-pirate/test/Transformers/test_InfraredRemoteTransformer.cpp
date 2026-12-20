@@ -273,7 +273,7 @@ void test_flipper_sony_uses_packed_address_and_three_frames() {
         const unsigned frameSize = 2 + widths[n] * 2;
         TEST_ASSERT_EQUAL_UINT(frameSize * 3 - 1, wave.pulses.size());
         TEST_ASSERT_EQUAL_UINT32(40000, wave.frequencyHz);
-        for (unsigned frame = 0; frame < 3; ++frame) {
+        for (size_t frame = 0; frame < 3; ++frame) {
             const auto begin = wave.pulses.begin() + frame * frameSize;
             TEST_ASSERT_EQUAL_UINT32(2400, *begin);
             if (frame < 2) TEST_ASSERT_EQUAL_UINT32(45000, std::accumulate(begin, begin + frameSize, 0u));

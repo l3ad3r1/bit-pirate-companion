@@ -351,11 +351,14 @@ bool IRrecv::decodeBangOlufsen() {
         }
 
         // skip first zero header bit
-        for (uint8_t tRawBufferMarkIndex = 3; tRawBufferMarkIndex < decodedIRData.rawlen; tRawBufferMarkIndex += 2) {
+        for (size_t tRawBufferMarkIndex = 3; tRawBufferMarkIndex < decodedIRData.rawlen; tRawBufferMarkIndex += 2) {
 #else
-    for (uint8_t tRawBufferMarkIndex = 1; tRawBufferMarkIndex < decodedIRData.rawlen; tRawBufferMarkIndex += 2) {
+    for (size_t tRawBufferMarkIndex = 1; tRawBufferMarkIndex < decodedIRData.rawlen; tRawBufferMarkIndex += 2) {
 #endif // defined(ENABLE_BEO_WITHOUT_FRAME_GAP)
 
+            if (tRawBufferMarkIndex + 1 >= decodedIRData.rawlen || tRawBufferMarkIndex + 1 >= RAW_BUFFER_LENGTH) {
+                return false;
+            }
             uint16_t markLength = decodedIRData.rawDataPtr->rawbuf[tRawBufferMarkIndex];
             uint16_t spaceLength = decodedIRData.rawDataPtr->rawbuf[tRawBufferMarkIndex + 1];
 

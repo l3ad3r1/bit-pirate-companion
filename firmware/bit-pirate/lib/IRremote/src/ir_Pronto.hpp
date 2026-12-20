@@ -51,6 +51,8 @@ static const uint16_t learnedNonModulatedToken = 0x0100U;
 static const uint16_t bitsInHexadecimal = 4U;
 static const uint16_t digitsInProntoNumber = 4U;
 static const uint16_t numbersInPreamble = 4U;
+// Limit the two nested variable-length arrays to 2 KiB combined on this board.
+static const uint16_t maxProntoWords = 512U;
 static const uint16_t hexMask = 0xFU;
 static const uint32_t referenceFrequency = 4145146UL;
 static const uint16_t fallbackFrequency = 64767U; // To use with frequency = 0;
@@ -68,7 +70,14 @@ static uint16_t toFrequencyKHz(uint16_t code) {
  // The second number denotes a frequency code
  */
 void IRsend::sendPronto(const uint16_t *data, uint16_t length, int_fast8_t aNumberOfRepeats) {
-    uint16_t timebase = (microsecondsInSeconds * data[1] + referenceFrequency / 2) / referenceFrequency;
+    if (!data || length <= numbersInPreamble || length > maxProntoWords || !data[1]) {
+        return;
+    }
+    // Reject inconsistent counts before doubling or allocating a timing array.
+    if (static_cast<uint32_t>(numbersInPreamble) + 2UL * (static_cast<uint32_t>(data[2]) + data[3]) != length) {
+        return;
+    }
+    uint16_t timebase = (static_cast<uint64_t>(microsecondsInSeconds) * data[1] + referenceFrequency / 2) / referenceFrequency;
     uint16_t khz;
     switch (data[0]) {
     case learnedToken: // normal, "learned"
@@ -97,7 +106,7 @@ void IRsend::sendPronto(const uint16_t *data, uint16_t length, int_fast8_t aNumb
      * If recorded by IRremote, intro contains the whole IR data and repeat is empty
      */
     uint16_t durations[intros + repeats];
-    for (uint16_t i = 0; i < intros + repeats; i++) {
+    for (size_t i = 0; i < static_cast<size_t>(intros) + repeats; i++) {
         uint32_t duration = ((uint32_t) data[i + numbersInPreamble]) * timebase;
         durations[i] = (uint16_t) ((duration <= UINT16_MAX) ? duration : UINT16_MAX);
     }
@@ -147,11 +156,13 @@ void IRsend::sendPronto(const uint16_t *data, uint16_t length, int_fast8_t aNumb
  * @param aNumberOfRepeats Number of times to send the signal.
  */
 void IRsend::sendPronto(const char *str, int_fast8_t aNumberOfRepeats) {
+    if (!str) return;
     size_t len = strlen(str) / (digitsInProntoNumber + 1) + 1;
+    if (len <= numbersInPreamble || len > maxProntoWords) return;
     uint16_t data[len];
     const char *p = str;
     char *endptr[1];
-    for (uint16_t i = 0; i < len; i++) {
+    for (size_t i = 0; i < len; i++) {
         long x = strtol(p, endptr, 16);
         if (x == 0 && i >= numbersInPreamble) {
             // Alignment error?, bail immediately (often right result).
