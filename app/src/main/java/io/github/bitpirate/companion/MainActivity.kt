@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Configuration
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 import android.os.Build
@@ -132,6 +133,12 @@ class MainActivity : ComponentActivity() {
         else registerReceiver(receiver, filter)
         refresh()
         setContent { CompanionScreen() }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // Without a recreate, the system bar icons must be told about a light or dark theme change.
+        enableEdgeToEdge()
     }
 
     private fun refresh() {

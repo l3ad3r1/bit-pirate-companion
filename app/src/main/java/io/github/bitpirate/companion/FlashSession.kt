@@ -132,10 +132,12 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         artifacts.clear()
     }
 
-    private fun runTask(start: String, task: suspend () -> Unit) {
+    /** Long USB transfers set [keepAlive] so they survive the app going to the background. */
+    private fun runTask(start: String, keepAlive: Boolean = false, task: suspend () -> Unit) {
         if (busy || closed) return
         busy = true
         message = start
+        if (keepAlive) FlashService.start(context)
         scope.launch {
             try { task() }
             catch (e: Exception) { message = e.message ?: "USB operation failed" }
@@ -146,6 +148,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
                     if (detached) message = "Board disconnected. Verify the board in ROM mode before retrying."
                     detached = false
                 }
+                if (keepAlive) FlashService.stop(context)
                 progress = ""
                 busy = false
                 if (closed) shutdown()
@@ -195,7 +198,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         if (total > 0) scope.launch { if (busy) progress = "$label ${done * 100L / total}%" }
     }
 
-    fun readBackup() = runTask("Reading full flash backup") {
+    fun readBackup() = runTask("Reading full flash backup", keepAlive = true) {
         resetBackup()
         val current = requireNotNull(board)
         backup = withContext(worker) {
@@ -322,7 +325,7 @@ internal class FlashSession(private val context: Application) : AndroidViewModel
         val restore = restoration
         cancelReview()
         val uri = savedUri ?: return
-        runTask("Writing and verifying. Keep USB connected.") {
+        runTask("Writing and verifying. Keep USB connected.", keepAlive = true) {
             try {
                 withContext(worker) {
                     val target = approved.board

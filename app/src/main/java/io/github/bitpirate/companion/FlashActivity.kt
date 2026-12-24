@@ -65,6 +65,7 @@ class FlashActivity : ComponentActivity() {
                 HorizontalDivider()
                 Text("2. Verify an application update", style = MaterialTheme.typography.titleMedium)
                 Text("Use a trusted manifest and matching files. The installed bootloader and partition table must match and will be preserved.")
+                Text("For firmware you built yourself, choose the workbench-manifest.json from the same build. The reference hashes match only the original Workbench 1.9 files.")
                 OutlinedButton(onClick = state::reference, enabled = enabled) { Text("Use Workbench 1.9 reference hashes") }
                 OutlinedButton(onClick = { choose(FlashFile.MANIFEST) }, enabled = enabled) {
                     Text("Choose local build manifest")
