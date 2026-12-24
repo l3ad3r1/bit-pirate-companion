@@ -26,11 +26,11 @@ Connect via USB to change credentials. Settings can save a startup hotspot on th
 
 Disconnect the terminal, enter ROM download mode by holding BOOT while resetting, and open Workbench → Firmware → Open USB firmware manager. Select the board and save a full flash backup. The app reopens the file and binds the verified backup to this board and app installation. Keep this file private. Restores require a matching backup record, so retain a separate copy for computer recovery after reinstalling the app.
 
-Select a trusted build manifest and the corresponding bootloader, partition and application files. The manager checks their hashes, roles, revision and installed layout before requesting confirmation. Normal updates write only the application and verify it by readback. Secure boot and encrypted devices are unsupported. Keep USB connected until completion. After an interruption reconnect in ROM mode and check the board before retrying.
+Select a trusted build manifest and the corresponding bootloader, partition and application files. The manager checks their hashes, roles, revision and installed layout before requesting confirmation. Normal updates write only the application and verify it by readback. Secure boot and encrypted devices are unsupported. Keep USB connected until completion. Backups and writes continue if you leave the app, and a notification shows while they run. After an interruption reconnect in ROM mode and check the board before retrying.
 
 Community exports are ZIP archives containing firmware.bin, partitions.bin and layout.json. These are for inspection and transfer. The USB manager requires a separate board-specific manifest and bootloader.
 
-The reference manifest and SHA-256 hashes are in `app/src/main/assets/workbench-s3-4mb/manifest.json`. Firmware source is in `firmware/bit-pirate`. The native USB transport is adapted from the local ESP Flasher project and uses its esp-serial-flasher checkout.
+The reference manifest and SHA-256 hashes are in `app/src/main/assets/workbench-s3-4mb/manifest.json`. They match only the original Workbench 1.9 files, not later firmware source or your own builds. Firmware source is in `firmware/bit-pirate`. The native USB transport is adapted from the local ESP Flasher project and uses its esp-serial-flasher checkout.
 
 ## Build
 
@@ -40,7 +40,7 @@ Install JDK 17, Android SDK 37, NDK 28.2.13676358 and CMake 3.22.1. Clone with s
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
 ```
 
-Build the firmware from `firmware/bit-pirate` with `py -3.10 -m platformio run -e s3-supermini`. The matching artifacts are in `.pio/build/s3-supermini`.
+Build the firmware from `firmware/bit-pirate` with `py -3.10 -m platformio run -e s3-supermini`. The matching artifacts are in `.pio/build/s3-supermini`. Each build also writes `workbench-manifest.json` there. Builds embed their build time, so copy that manifest to the phone with the three `.bin` files and select it with **Choose local build manifest**.
 
 ## Recovery with a computer
 
